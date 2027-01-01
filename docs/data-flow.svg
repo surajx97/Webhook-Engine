@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Webhook delivery engine data flow</title>
+  <desc id="desc">The dashboard sends authenticated requests to the API. The API stores data in PostgreSQL and enqueues delivery jobs in Redis. A worker sends signed HTTP requests to a mock or customer endpoint, records results, retries failures, and moves exhausted deliveries to the dead-letter queue. The dashboard reads analytics and delivery history from the API.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10182b"/>
+      <stop offset="1" stop-color="#090d18"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#334e9c"/>
+      <stop offset="1" stop-color="#263969"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6748a8"/>
+      <stop offset="1" stop-color="#43306f"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#226e62"/>
+      <stop offset="1" stop-color="#174c47"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b3e54"/>
+      <stop offset="1" stop-color="#5e293d"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a8b7d8"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#54d3aa"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ff8196"/>
+    </marker>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#02040b" flood-opacity=".42"/>
+    </filter>
+    <style>
+      text { font-family: Inter, Segoe UI, Arial, sans-serif; }
+      .heading { fill: #f3f6ff; font-size: 25px; font-weight: 700; }
+      .subheading { fill: #aab6d0; font-size: 13px; }
+      .box-title { fill: #f6f8ff; font-size: 16px; font-weight: 650; }
+      .box-detail { fill: #c0cbe0; font-size: 12px; }
+      .label { fill: #d8e0f1; font-size: 11px; font-weight: 600; }
+      .small { fill: #9ba9c3; font-size: 11px; }
+      .tag { fill: #d4ddf0; font-size: 10px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" rx="22" fill="url(#background)"/>
+  <path d="M40 90 H1160" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="54" y="48" class="heading">Webhook delivery engine</text>
+  <text x="54" y="72" class="subheading">From dashboard request to asynchronous delivery, retries, and observable results</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="145" width="225" height="126" rx="15" fill="url(#blue)" stroke="#7f9cff" stroke-opacity=".6"/>
+    <text x="78" y="181" class="box-title">Dashboard</text>
+    <text x="78" y="205" class="box-detail">React + Vite</text>
+    <text x="78" y="228" class="box-detail">Sign in, register, fire events</text>
+    <text x="78" y="250" class="box-detail">View analytics and history</text>
+
+    <rect x="365" y="145" width="230" height="126" rx="15" fill="url(#blue)" stroke="#7f9cff" stroke-opacity=".6"/>
+    <text x="388" y="181" class="box-title">Express API</text>
+    <text x="388" y="205" class="box-detail">Port 3000</text>
+    <text x="388" y="228" class="box-detail">API-key auth and validation</text>
+    <text x="388" y="250" class="box-detail">Persists event and fans out jobs</text>
+
+    <rect x="715" y="125" width="210" height="118" rx="15" fill="#26344c" stroke="#7187ac" stroke-opacity=".65"/>
+    <text x="739" y="162" class="box-title">PostgreSQL</text>
+    <text x="739" y="186" class="box-detail">Port 5434</text>
+    <text x="739" y="210" class="box-detail">Clients, endpoints, events</text>
+    <text x="739" y="230" class="box-detail">Attempts, history, DLQ</text>
+
+    <rect x="715" y="308" width="210" height="112" rx="15" fill="url(#violet)" stroke="#bd9cff" stroke-opacity=".65"/>
+    <text x="739" y="346" class="box-title">Redis + BullMQ</text>
+    <text x="739" y="370" class="box-detail">Redis port 6380</text>
+    <text x="739" y="394" class="box-detail">Pending and retrying jobs</text>
+
+    <rect x="365" y="322" width="230" height="126" rx="15" fill="url(#violet)" stroke="#bd9cff" stroke-opacity=".65"/>
+    <text x="388" y="358" class="box-title">Delivery worker</text>
+    <text x="388" y="382" class="box-detail">BullMQ consumer</text>
+    <text x="388" y="406" class="box-detail">Up to 10 concurrent jobs</text>
+    <text x="388" y="428" class="box-detail">Signs, sends, records outcome</text>
+
+    <rect x="55" y="352" width="225" height="122" rx="15" fill="url(#green)" stroke="#54d3aa" stroke-opacity=".72"/>
+    <text x="78" y="389" class="box-title">Mock receiver</text>
+    <text x="78" y="413" class="box-detail">Port 4000</text>
+    <text x="78" y="437" class="box-detail">/webhook returns HTTP 200</text>
+    <text x="78" y="459" class="box-detail">/webhook-fail returns HTTP 500</text>
+
+    <rect x="970" y="345" width="180" height="112" rx="15" fill="#26344c" stroke="#7187ac" stroke-opacity=".65"/>
+    <text x="992" y="382" class="box-title">Webhook target</text>
+    <text x="992" y="406" class="box-detail">Mock or your service</text>
+    <text x="992" y="430" class="box-detail">Signed HTTP POST</text>
+  </g>
+
+  <path d="M280 205 H355" fill="none" stroke="#a8b7d8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="292" y="192" class="label">API key + REST</text>
+
+  <path d="M595 180 H705" fill="none" stroke="#a8b7d8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="609" y="166" class="label">store / query</text>
+
+  <path d="M595 238 C650 260 655 340 705 358" fill="none" stroke="#c29bff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="607" y="294" class="label">enqueue job</text>
+
+  <path d="M715 365 H605" fill="none" stroke="#c29bff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="622" y="350" class="label">consume job</text>
+
+  <path d="M365 390 H290" fill="none" stroke="#54d3aa" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="289" y="377" class="label">local POST</text>
+
+  <path d="M595 416 C735 475 860 470 963 420" fill="none" stroke="#54d3aa" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="690" y="471" class="label">signed delivery request</text>
+
+  <path d="M970 390 C850 310 720 320 605 365" fill="none" stroke="#54d3aa" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="800" y="322" class="label">HTTP response</text>
+
+  <path d="M520 322 C590 290 650 255 760 243" fill="none" stroke="#a8b7d8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="600" y="278" class="label">record result</text>
+
+  <path d="M595 405 C635 420 675 400 710 375" fill="none" stroke="#ff8196" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrowRed)"/>
+  <text x="604" y="440" class="label">retry job</text>
+
+  <path d="M365 222 C340 266 310 266 280 222" fill="none" stroke="#a8b7d8" stroke-width="1.7" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <text x="286" y="260" class="label">analytics and status responses</text>
+
+  <rect x="55" y="555" width="1095" height="78" rx="13" fill="#111a2c" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="77" y="582" class="box-title" font-size="14">Outcome tracking</text>
+  <circle cx="264" cy="604" r="6" fill="#54d3aa"/>
+  <text x="279" y="608" class="small">200 response → SUCCESS + measured response time</text>
+  <circle cx="625" cy="604" r="6" fill="#ff8196"/>
+  <text x="640" y="608" class="small">Failure → retry; exhausted job → DLQ; repeated failures can suspend endpoint</text>
+</svg>
